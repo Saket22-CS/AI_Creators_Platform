@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { UserButton } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
 import { api } from "@/convex/_generated/api";
-// import { useConvexQuery } from "@/hooks/use-convex-query";
+import { useConvexQuery } from "@/hooks/use-convex-query";
 import Image from "next/image";
 
 const sidebarItems = [
@@ -48,7 +48,7 @@ export default function DashboardLayout({ children }) {
   const pathname = usePathname();
 
   // Get draft info for badge
-//   const { data: draftPost } = useConvexQuery(api.posts.getUserDraft);
+  const { data: draftPost } = useConvexQuery(api.posts.getUserDraft);
 
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 
@@ -124,14 +124,14 @@ export default function DashboardLayout({ children }) {
                   <span className="font-medium">{item.title}</span>
 
                   {/* Badge for Create Post if draft exists */}
-                  {/* {item.title === "Create Post" && draftPost && (
+                  {item.title === "Create Post" && draftPost && (
                     <Badge
                       variant="secondary"
                       className="ml-auto text-xs bg-orange-500/20 text-orange-300 border-orange-500/30"
                     >
                       Draft
                     </Badge>
-                  )} */}
+                  )}
                 </div>
               </Link>
             );
