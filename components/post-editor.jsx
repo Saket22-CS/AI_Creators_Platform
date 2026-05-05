@@ -9,8 +9,8 @@ import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
 import { useConvexMutation } from "@/hooks/use-convex-query";
 import PostEditorHeader from "./post-editor-header";
-// import PostEditorContent from "./post-editor-content";
-// import PostEditorSettings from "./post-editor-settings";
+import PostEditorContent from "./post-editor-content";
+import PostEditorSettings from "./post-editor-settings";
 // import ImageUploadModal from "./image-upload-modal";
 
 const postSchema = z.object({
@@ -165,7 +165,7 @@ export default function PostEditor({
         onBack={() => router.push("/dashboard")}
       />
 
-      {/* <PostEditorContent
+      <PostEditorContent
         form={form}
         setQuillRef={setQuillRef}
         onImageUpload={(type) => {
@@ -181,7 +181,7 @@ export default function PostEditor({
         mode={mode}
       />
 
-      <ImageUploadModal
+      {/* <ImageUploadModal
         isOpen={isImageModalOpen}
         onClose={() => setIsImageModalOpen(false)}
         onImageSelect={handleImageSelect}
