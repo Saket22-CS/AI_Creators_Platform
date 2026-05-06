@@ -130,6 +130,10 @@ const PostPage = ({ params }) => {
     }
   };
 
+  const cleanContent = post?.content
+  ?.replace(/&nbsp;/g, " ")
+  ?.replace(/\s+/g, " "); // remove weird extra spacing
+
   return (
     <div className="min-h-screen bg-slate-900 text-white">
       <PublicHeader link={`/${username}`} title="Back to Profile" />
@@ -219,7 +223,7 @@ const PostPage = ({ params }) => {
           {/* Post Content */}
           <div
             className="prose prose-lg max-w-none prose-invert prose-purple"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: cleanContent }}
           />
 
           <div className="flex items-center gap-6 pt-4 border-t border-slate-800">
@@ -444,9 +448,23 @@ const PostPage = ({ params }) => {
         .prose-invert em {
           color: rgb(203, 213, 225);
         }
+        .prose-invert {
+        word-break: keep-all !important;
+        overflow-wrap: break-word !important;
+        white-space: normal !important;
+        hyphens: none !important;
+      }
+
+      .prose-invert * {
+        word-break: keep-all !important;
+        overflow-wrap: break-word !important;
+        hyphens: none !important;
+      }
+          
       `}</style>
     </div>
   );
 };
+
 
 export default PostPage;
