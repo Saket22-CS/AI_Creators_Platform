@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/logo.png" alt="Creatr Logo" width="181" height="80" />
+<img src="public/logo.png" alt="Creatr Logo" width="227" height="100" />
 
 ### AI-Powered Content Management Platform
 
